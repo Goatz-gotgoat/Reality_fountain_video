@@ -12,7 +12,7 @@ The narration is built into each file. The 3D library (three.js r128) and the fo
 
 Companion document
 
-Wanjau, G. (2026). Recursive Process Monism: formulations and computations. Zenodo. DOI to follow.
+Wanjau, G. (2026). Recursive Process Monism: formulations and computations. Zenodo. https://doi.org/10.5281/zenodo.25684192
 
 The companion paper contains the formulations and calculations behind these pages.
 
