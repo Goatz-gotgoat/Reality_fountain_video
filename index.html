@@ -1058,5 +1058,27 @@ const audio = makeSound(F.audio);
 }
 }
 </script>
+<script>
+// visit logging: time on page and interaction, sent to the author's Apps Script sheet on leave
+(() => {
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwU6LV41rrbbRiBnw6jvKNZZhCvbJspd2CKLUIov1TqQsRmZVSRFAzLrkYXcvWQ9TY3/exec';
+  const start = Date.now();
+  let interacted = false;
+  const flag = () => { interacted = true; };
+  ['pointerdown', 'wheel', 'keydown', 'scroll', 'touchstart'].forEach(ev => addEventListener(ev, flag, { once: true, passive: true }));
+  let sent = false;
+  const send = () => {
+    if (sent) return;
+    sent = true;
+    const body = JSON.stringify({ page: '/reality-fountain-video', ms: Date.now() - start, interacted, ref: document.referrer || '', ts: new Date().toISOString(), screen: screen.width + 'x' + screen.height });
+    try {
+      const queued = navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, new Blob([body], { type: 'text/plain;charset=utf-8' }));
+      if (!queued) fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }).catch(() => {});
+    } catch (e) {}
+  };
+  addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') send(); });
+  addEventListener('pagehide', send);
+})();
+</script>
 </body>
 </html>
